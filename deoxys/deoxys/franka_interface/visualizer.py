@@ -2,7 +2,11 @@ import pathlib
 from abc import ABC, abstractmethod
 
 import numpy as np
-import pybullet
+
+try:
+    import pybullet
+except ModuleNotFoundError:  # no Python 3.12 wheel; only PybulletVisualizer (use_visualizer=True) needs it
+    pybullet = None
 
 FILE_PATH = pathlib.Path(__file__).parent.absolute()
 
